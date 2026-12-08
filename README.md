@@ -6,52 +6,64 @@ SPDX-FileCopyrightText: 2026 Univention GmbH
 
 # Univention Nubus Integration Catalog
 
-
 ## About
 
-The Integration Catalog for Univention Nubus is a collection of existing integrations between Applications or Services and the Univention Nubus Identity Management (IAM). The objective is to provide users of Univention Nubus an easy access to all existing Integrations, serving as examples for the usage as well as repository to select from directly installable implementations.
+The Integration Catalog shows which products work with Univention Nubus and UCS, who stands behind each integration, and where to find out how to set it up. It is published on the Univention website: https://www.univention.de/produkte/integration-catalog/
+
+This repository holds the content of the catalog. Every entry on the website comes from a file in this repository.
+
+The catalog serves two kinds of readers. Decision makers check whether an integration for a product is listed and who offers it. Technical admins find a link to the setup guide or the public source, and see what the integration covers, for example single sign-on or user lifecycle.
 
 ## Status
 
-Currently the project is in preview status, having all integrations included for a first version published as part of the Univention Web pages.
+The catalog is live. Please note:
 
-## Directory Structure
+* Univention does not test, certify or support integrations from other providers. The content of an entry comes from its provider.
+* The catalog is not complete. An integration can exist without being listed here.
+* The catalog is not a live copy of the Univention App Center. App Center apps were taken over at one point in time, so the catalog can differ from the current state of the App Center.
 
-All information in this repository is provided in the YAML format. The files are structured in the following directories:
+## How to get listed
 
-* definitions: globally defined categories etc. which can be referred to in the entries
-* organizations: information about persons or companies providing the integrations which can be referred in the entries
-* entries: the actual catalog entries, each entry has a subdirectory with one YAML file and optionally multiple logos or images (product logos, screen-shots etc.)
-* tooling: some scripts helping to check or produce the YAML files
+There are two ways. Both ask for the same information.
 
-## Contribution
+1. Fill in the entry request form: https://www.univention.com/integration-catalog-request-entry/ (German: https://www.univention.de/integration-catalog-antragsformular/)
+2. Open a pull request in this repository. The steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The repository is open for contribution! If you know howtos or packaged integrations please open a Pull Request to add them - see the [Contribution Guide](https://github.com/univention/univention-corporate-server?tab=contributing-ov-file#readme) for details on the process.
+A new entry can be accepted when it meets these criteria:
 
-If you want to add a new integration the following needs to be done:
+* The integration works with Nubus or UCS now, not only as a plan. This is stated by whoever built or documented the integration.
+* Readers can find out how to set it up. The entry links to a setup guide or to the public source of the integration.
+* The entry text does not say that Univention supports, maintains or certifies the integration, unless this has been agreed with Univention.
+* The request is complete: a logo you may share, a short text in English and German that a non-technical reader understands, and the integration type and capabilities chosen from the lists in the definitions directory.
 
-* If needed add a new organization for yourself if you want to be visible in the integration catalog. This is needed if there is a commercial offering for the integration, otherwise it is recommended but optional (for example if you only want to link a nice howto but don't know the author, you can use the "community" organization).
-* Add a new entry with a unique, self explaining name
-* use tooling/check-catalog.py to verify your entry contains the minimal information and uses existing references
+The product manager for ISV integrations at Univention decides whether an entry is accepted.
 
-### in the file tree
+## Three kinds of entry
 
-* Create a git feature branch
-* If you want to add a new organization, add a new yaml file in the "organization" directory and describe the organization - you can copy an existing one and adjust it as needed. Optionally but recommended is to add a logo.
-* To create a new entry in the catalog add a new subdirectory in "entries" with a unique name. In this directory
-  * Add a new "YAML" file describing the integration following the examples of the other YAML files (a better definition will follow). Recommendation is to copy an existing YAML and edit it.
-  * Add logos, images etc. which then can be referred to in the YAML file
-* For updates of existing entries just change the according files as needed  
-* For all contributions ensure that you comply to licensing, copyrights and trademarks. For example if you copy descriptions or product logos check the license of the source or get a confirmation of the copyright owner.
-* use tooling/check-catalog.py to verify your entry contains the minimal information and uses existing references
-* If you are happy create a merge request
+The kind depends on who stands behind the integration. It decides what the "Provider" box on the entry page shows.
 
-## Web-Editor
+* Entry from a vendor, partner or ISV: the box shows the provider and a contact. Questions about the integration go to the provider.
+* Univention entry: for integrations that Univention builds and maintains itself, for example the OX Connector.
+* Community entry: for integrations built or documented by someone other than the product vendor or Univention, for example a community member or an open-source project that bundles several products. The box shows "community" and no contact. The entry links to the project or the public source.
 
-The "editor" directory offers a simple editor. The Readme describes how to start the editor web service locally on your machine. Afterwards you can access it with a browser to modify or create entries.
+Community entries are welcome. They are marked as community entries on the website.
 
-The editor is not feature complete yet, you might need to do certain changes manually - please try to replicate the "file tree" workflow described above.
+## Keeping entries up to date
+
+The provider is responsible for keeping its entry up to date. It can ask to change or withdraw the entry at any time, with a pull request or by contacting Univention. Community entries have no provider, so anyone can suggest a change in the same way.
+
+An entry can be removed when the integration is reported as no longer working and nobody responds. Univention can also decline or remove an entry for other reasons.
+
+## Directory structure
+
+All content in this repository is in YAML format. The files are in these directories:
+
+* definitions: the fixed lists that entries refer to, for example capabilities, platforms and integration types
+* organizations: the companies or persons who provide integrations
+* entries: the catalog entries. Each entry has a subdirectory with one YAML file and optionally logos or images
+* tooling: scripts that check or produce the YAML files
+* editor: a simple web editor for entries that runs on your own machine. Its README describes how to start it
 
 ## License
-All files in this repository should contain a SPDX license header. Typically the content of the YAML is licensed under the AGPL, while the used product icons and images are often protected by trademark rights.
 
+All files in this repository should contain an SPDX license header. The YAML content is usually licensed under the AGPL. Product icons and images are often protected by trademark rights.
